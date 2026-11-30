@@ -21,6 +21,7 @@ lazy val root = (project in file("."))
     libraryDependencies += "org.apache.pekko" %% "pekko-connectors-sqs" % "1.2.0" exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-http" % PekkoHttpVersion exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "com.softwaremill.sttp.client4" %% "core" % "4.0.12" exclude("org.slf4j","slf4j-api"),
+    libraryDependencies += "com.fasterxml.uuid" % "java-uuid-generator" % "5.2.0" exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.slf4j" % "slf4j-api" % "1.7.36",
     libraryDependencies += scalaTest % Test
   )
