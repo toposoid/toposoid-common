@@ -35,16 +35,7 @@ import scala.concurrent.duration.{Duration, DurationInt}
 import scala.util.boundary, boundary.break
 import com.ideal.linked.toposoid.protocol.model.base.KnowledgeBaseSideInfo
 import com.ideal.linked.toposoid.protocol.model.base.CoveredPropositionEdge
-
-/*
-import akka.actor.ActorSystem
-import akka.http.scaladsl.Http
-import akka.http.scaladsl.common.{EntityStreamingSupport, JsonEntityStreamingSupport}
-import akka.http.scaladsl.model.headers.RawHeader
-import akka.http.scaladsl.model.{ContentTypes, HttpEntity, HttpMethods, HttpRequest}
-import akka.http.scaladsl.unmarshalling.Unmarshal
-import akka.stream.ActorMaterializer
-*/
+import com.fasterxml.uuid.Generators
 
 
 /**
@@ -235,10 +226,17 @@ object ToposoidUtils extends LazyLogging{
     Knowledge(knowledge.sentence, knowledge.lang, knowledge.extentInfoJson, knowledge.isNegativeSentence, knowledgeForImages, knowledgeForTables, knowledgeForDocument = knowledge.knowledgeForDocument, documentPageReference = knowledge.documentPageReference)
   }
 
+
+  private val generator = Generators.timeBasedEpochRandomGenerator()
+
+  def generateId():String = {
+    generator.generate().toString()
+  }
+
   def assignId(knowledgeSentenceSet: KnowledgeSentenceSet): (KnowledgeSentenceSetForParser, String) = {
-    val propositionId = java.util.UUID.randomUUID().toString
-    val knowledgeForParserPremise: List[KnowledgeForParser] = knowledgeSentenceSet.premiseList.map(x => KnowledgeForParser(propositionId, java.util.UUID.randomUUID().toString, convertKnowledge(x)))
-    val knowledgeForParserClaim: List[KnowledgeForParser] = knowledgeSentenceSet.claimList.map(x => KnowledgeForParser(propositionId, java.util.UUID.randomUUID().toString, convertKnowledge(x)))
+    val propositionId = generateId()
+    val knowledgeForParserPremise: List[KnowledgeForParser] = knowledgeSentenceSet.premiseList.map(x => KnowledgeForParser(propositionId, generateId(), convertKnowledge(x)))
+    val knowledgeForParserClaim: List[KnowledgeForParser] = knowledgeSentenceSet.claimList.map(x => KnowledgeForParser(propositionId, generateId(), convertKnowledge(x)))
 
     (KnowledgeSentenceSetForParser(
       premiseList = knowledgeForParserPremise,
