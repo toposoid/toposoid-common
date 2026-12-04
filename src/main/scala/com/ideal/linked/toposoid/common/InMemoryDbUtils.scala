@@ -174,4 +174,17 @@ object InMemoryDbUtils {
 
   }
 
+  def checkAPIToken(transversalState: TransversalState): Boolean = {
+    val tokenInfo = KeyValueStoreInfo(identifier = transversalState.userId, key = "TOPOSOID_API_TOKEN", value = "")
+    val responseJson = ToposoidUtils.callComponent(
+      Json.toJson(tokenInfo).toString(),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_HOST"),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_PORT"),
+      "getData",
+      transversalState)
+
+    val responseTokenInfo: KeyValueStoreInfo = Json.parse(responseJson).as[KeyValueStoreInfo]
+    responseTokenInfo.value.equals(transversalState.csrfToken)
+  }
+
 }
