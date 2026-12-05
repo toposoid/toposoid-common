@@ -38,7 +38,8 @@ object RsaUtils {
         val privateKey = KeyFactory.getInstance("RSA").generatePrivate(keySpec)
 
         // 2. Base64文字列の読み込み（ファイルやHTTPリクエストボディなどから取得）
-        val encryptedBase64 = new String(Files.readAllBytes(Paths.get("encrypted.b64")), StandardCharsets.UTF_8).trim
+        //val encryptedBase64 = new String(Files.readAllBytes(Paths.get("encrypted.b64")), StandardCharsets.UTF_8).trim
+        val encryptedBase64 = token
         // 改行が含まれる可能性がある場合は、Base64.getMimeDecoder を使うと安全
         val encryptedBytes = Base64.getDecoder.decode(encryptedBase64)
 
