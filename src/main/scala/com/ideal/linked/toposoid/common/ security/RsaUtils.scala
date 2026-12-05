@@ -1,4 +1,3 @@
-
 /*
  * Copyright (C) 2025  Linked Ideal LLC.[https://linked-ideal.com/]
  *
