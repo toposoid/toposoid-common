@@ -5,8 +5,8 @@ Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project
 [![Unit Test](https://github.com/toposoid/toposoid-common/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-common/actions/workflows/action.yml)
 
 ## Requirements
-Scala version 3.3.6,   
-Sbt version 1.9.0
+- Scala version 3.3.6,   
+- Sbt version 1.9.0
 
 ## Setup
 The Akka dependencies are available from Akka’s secure library repository. 

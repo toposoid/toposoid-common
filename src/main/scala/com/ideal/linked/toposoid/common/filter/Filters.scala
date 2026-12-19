@@ -21,7 +21,7 @@ import javax.inject.Inject
 import play.api.http.DefaultHttpFilters
 import play.api.http.EnabledFilters
 
-// Playの標準フィルター（CSRFやCORSなど）も維持したい場合は EnabledFilters を一緒に渡します
+// Playの標準フィルター（CSRFやCORSなど）も維持したい場合は EnabledFilters を一緒に渡す
 class Filters @Inject() (
   defaultFilters: EnabledFilters,
   headerCheckFilter: HeaderCheckFilter
