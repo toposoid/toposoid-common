@@ -2,7 +2,7 @@
 This is a common library used by toposoid developer in Toposoid projects.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 
-[![Unit Test](https://github.com/toposoid/toposoid-common/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-common/actions/workflows/action.yml)
+[![.github/workflows/action-main.yml](https://github.com/toposoid/toposoid-common/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-common/actions/workflows/action-main.yml)
 
 ## Requirements
 - Scala version 3.3.6,   
