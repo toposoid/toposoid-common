@@ -2,7 +2,7 @@ import Dependencies._
 import de.heikoseeberger.sbtheader.License
 
 ThisBuild / scalaVersion     := "3.3.6"
-ThisBuild / version          := "0.7-SNAPSHOT"
+ThisBuild / version          := "0.7"
 ThisBuild / organization     := "com.ideal.linked"
 
 //val AkkaVersion = "2.10.11"
@@ -15,9 +15,9 @@ lazy val root = (project in file("."))
   .settings(
     name := "toposoid-common",
     libraryDependencies += "org.playframework" %% "play" % "3.0.7" exclude("org.slf4j","slf4j-api"),
-    libraryDependencies += "com.ideal.linked" %% "scala-common" % "0.7-SNAPSHOT" exclude("org.slf4j","slf4j-api"),
-    libraryDependencies += "com.ideal.linked" %% "toposoid-knowledgebase-model" % "0.7-SNAPSHOT" exclude("org.slf4j","slf4j-api"),
-    libraryDependencies += "com.ideal.linked" %% "toposoid-deduction-protocol-model" % "0.7-SNAPSHOT" exclude("org.slf4j","slf4j-api"),    
+    libraryDependencies += "com.ideal.linked" %% "scala-common" % "0.7" exclude("org.slf4j","slf4j-api"),
+    libraryDependencies += "com.ideal.linked" %% "toposoid-knowledgebase-model" % "0.7" exclude("org.slf4j","slf4j-api"),
+    libraryDependencies += "com.ideal.linked" %% "toposoid-deduction-protocol-model" % "0.7" exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-connectors-sqs" % "1.2.0" exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-http" % PekkoHttpVersion exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "com.softwaremill.sttp.client4" %% "core" % "4.0.12" exclude("org.slf4j","slf4j-api"),
